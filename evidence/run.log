@@ -1,0 +1,80 @@
+lifecycle wallet: 0xC6028F9Fd7B875De4d87926eeaBBe57Bf2B12E6e nonce 0 balance 0
+account A: 0x38BAB77bdF1B75d2a6A61b270660c83A189Bd420 nonce 1 balance 19979000000000000 challenge_budget_wei 20000000000000000
+account B: 0x4aaE069e870d8731021101F34921d1771ae72487 nonce 1 balance 19979000000000000 challenge_budget_wei 10000000000000000
+account C: 0x556C8aC30bE8c291E4C8B306c98Cea5A9754e190 nonce 1 balance 19979000000000000 challenge_budget_wei 0
+account exists before activation: False
+[0_activation_transfer_from_account_a] 0xa0acc5eb0fdbc94d96e22117559a4ecdd123652b0a83eb4f25262e2cef9c900b status=1 gasUsed=21000 block=34748346
+account exists after activation: True
+activation willPay(warmup): True
+[1_nonce0_sponsored_warmup] 0xd2d3473a48533a1fda42adef73de1ae290103f74afc948f41e3f46d5c419d448 status=1 gasUsed=59255 block=34748353
+account A checkPayment: Approved 200000000000000 20000000000000000
+[2a_sponsored_challenge_account_a] 0x77bdd800a6c6f080634ecd6b39aa6edfbd8442aa270e95b9604056c63722adca status=1 gasUsed=34266 block=34748359
+account B checkPayment: Approved 200000000000000 10000000000000000
+[2b_sponsored_challenge_account_b_control] 0x7cd423261fa5335db26cfd4437943f112546b61a962d2ef0a1c99c15429a1689 status=1 gasUsed=34266 block=34748366
+account C checkPayment: InsufficientBudget 200000000000000 0
+Traceback (most recent call last):
+  File "/home/hatch/workspace/pharos-challenge/repo/src/pharos_lifecycle.py", line 432, in <module>
+    main()
+  File "/home/hatch/workspace/pharos-challenge/repo/src/pharos_lifecycle.py", line 387, in main
+    sender, tx = send_plain(rpc, own_key, nonce, REFERENCE_APP, 0, app_run_data(2))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/repo/src/pharos_lifecycle.py", line 245, in send_plain
+    signed = account.sign_transaction(tx)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/signers/local.py", line 132, in sign_transaction
+    self._publicapi.sign_transaction(transaction_dict, self.key, blobs=blobs),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_utils/decorators.py", line 30, in _wrapper
+    return self.method(objtype, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/account.py", line 890, in sign_transaction
+    ) = sign_transaction_dict(account._key_obj, sanitized_transaction, blobs=blobs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/_utils/signing.py", line 48, in sign_transaction_dict
+    unsigned_transaction = serializable_unsigned_transaction_from_dict(
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/_utils/legacy_transactions.py", line 74, in serializable_unsigned_transaction_from_dict
+    return TypedTransaction.from_dict(transaction_dict, blobs=blobs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/typed_transactions/typed_transaction.py", line 102, in from_dict
+    transaction=transaction.from_dict(dictionary, blobs=blobs),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/typed_transactions/dynamic_fee_transaction.py", line 147, in from_dict
+    cls.assert_valid_fields(dictionary)
+  File "/home/hatch/workspace/pharos-challenge/.venv/lib/python3.12/site-packages/eth_account/typed_transactions/dynamic_fee_transaction.py", line 133, in assert_valid_fields
+    raise TypeError(f"Transaction had invalid fields: {repr(invalid)}")
+TypeError: Transaction had invalid fields: {'to': '0x8c8bd92385a2945b1c9dc3e6e33b4b24e09c0983'}
+[0_activation_transfer_from_account_a] 0xa0acc5eb0fdbc94d96e22117559a4ecdd123652b0a83eb4f25262e2cef9c900b status=1 gasUsed=21000 block=34748346
+[1_nonce0_sponsored_warmup] 0xd2d3473a48533a1fda42adef73de1ae290103f74afc948f41e3f46d5c419d448 status=1 gasUsed=59255 block=34748353
+[2a_sponsored_challenge_account_a] 0x77bdd800a6c6f080634ecd6b39aa6edfbd8442aa270e95b9604056c63722adca status=1 gasUsed=34266 block=34748359
+[2b_sponsored_challenge_account_b_control] 0x7cd423261fa5335db26cfd4437943f112546b61a962d2ef0a1c99c15429a1689 status=1 gasUsed=34266 block=34748366
+Traceback (most recent call last):
+  File "/tmp/resume.py", line 30, in <module>
+    evidence["preflight"]["budget_after_account_a"]=remaining_budget(rpc,CHALLENGE_SPONSOR,addr['A'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/repo/src/pharos_lifecycle.py", line 187, in remaining_budget
+    result = rpc.eth_call(
+             ^^^^^^^^^^^^^
+  File "/home/hatch/workspace/pharos-challenge/repo/src/pharos_lifecycle.py", line 103, in eth_call
+    obj = {"to": Account.to_checksum_address(to), "data": data}
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: type object 'Account' has no attribute 'to_checksum_address'
+[0_activation_transfer_from_account_a] 0xa0acc5eb0fdbc94d96e22117559a4ecdd123652b0a83eb4f25262e2cef9c900b status=1 gasUsed=21000 block=34748346
+[1_nonce0_sponsored_warmup] 0xd2d3473a48533a1fda42adef73de1ae290103f74afc948f41e3f46d5c419d448 status=1 gasUsed=59255 block=34748353
+[2a_sponsored_challenge_account_a] 0x77bdd800a6c6f080634ecd6b39aa6edfbd8442aa270e95b9604056c63722adca status=1 gasUsed=34266 block=34748359
+[2b_sponsored_challenge_account_b_control] 0x7cd423261fa5335db26cfd4437943f112546b61a962d2ef0a1c99c15429a1689 status=1 gasUsed=34266 block=34748366
+own nonce 1 bal 5000000000000000
+[3_unsponsored_self_paid] 0x0ea3d3a50c0f664802c7e2327b0e7250dab66f9428c351906fc4e639466ce9a7 status=1 gasUsed=21513 block=34748391
+checkPayment own InsufficientBudget 200000000000000 0
+[4a_sponsored_declined_sender_pays] 0x67387759280ce38da131c77ca2fd9df7ef88caeeaf04a83fe0b2fbfc6203e4d3 status=0 gasUsed=28612 block=34748398
+[4b_fallback_unsponsored_retry] 0xc94391b6cc67f8b8246f11907222d41568f2c6896ef0675dc5ef5d7f3611391e status=1 gasUsed=21513 block=34748403
+{
+  "lifecycle_wallet_nonce": 4,
+  "lifecycle_wallet_balance_wei": 4885336000000000,
+  "account_a_nonce": 3,
+  "account_b_nonce": 2,
+  "account_c_nonce": 1,
+  "account_a_budget_wei": 19800000000000000,
+  "account_b_budget_wei": 9800000000000000,
+  "account_c_budget_wei": 0
+}

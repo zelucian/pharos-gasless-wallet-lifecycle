@@ -1,0 +1,11 @@
+0_activation_transfer_from_account_a: nonce=1 status=1 type=0x2 payer=None OK https://atlantic.pharosscan.xyz/tx/0xa0acc5eb0fdbc94d96e22117559a4ecdd123652b0a83eb4f25262e2cef9c900b
+1_nonce0_sponsored_warmup: nonce=0 status=1 type=0x53 payer=0x0873e89858d3b08da1b7bd63a8846a12ffdb1356 OK https://atlantic.pharosscan.xyz/tx/0xd2d3473a48533a1fda42adef73de1ae290103f74afc948f41e3f46d5c419d448
+2a_sponsored_challenge_account_a: nonce=2 status=1 type=0x53 payer=0xfa219f1493d5ee63cebc266327e40f0a299d431b OK https://atlantic.pharosscan.xyz/tx/0x77bdd800a6c6f080634ecd6b39aa6edfbd8442aa270e95b9604056c63722adca
+2b_sponsored_challenge_account_b_control: nonce=1 status=1 type=0x53 payer=0xfa219f1493d5ee63cebc266327e40f0a299d431b OK https://atlantic.pharosscan.xyz/tx/0x7cd423261fa5335db26cfd4437943f112546b61a962d2ef0a1c99c15429a1689
+3_unsponsored_self_paid: nonce=1 status=1 type=0x2 payer=None OK https://atlantic.pharosscan.xyz/tx/0x0ea3d3a50c0f664802c7e2327b0e7250dab66f9428c351906fc4e639466ce9a7
+4a_sponsored_declined_sender_pays: nonce=2 status=0 type=0x53 payer=0xfa219f1493d5ee63cebc266327e40f0a299d431b OK https://atlantic.pharosscan.xyz/tx/0x67387759280ce38da131c77ca2fd9df7ef88caeeaf04a83fe0b2fbfc6203e4d3
+4b_fallback_unsponsored_retry: nonce=3 status=1 type=0x2 payer=None OK https://atlantic.pharosscan.xyz/tx/0xc94391b6cc67f8b8246f11907222d41568f2c6896ef0675dc5ef5d7f3611391e
+sender 0x38bab77bdf1b75d2a6a61b270660c83a189bd420: nonces [1, 2] sequential, no gaps
+sender 0xc6028f9fd7b875de4d87926eeabbe57bf2b12e6e: nonces [0, 1, 2, 3] sequential, no gaps
+sender 0x4aae069e870d8731021101f34921d1771ae72487: nonces [1] sequential, no gaps
+ALL CHECKS PASSED
